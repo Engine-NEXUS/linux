@@ -1,4 +1,6 @@
-# ⚡ NEXUS — Your Autonomous AI Operating System Companion
+# ⚡ NEXUS for Linux — Your Autonomous AI Operating System Companion
+
+> The Linux version of NEXUS, tested on Ubuntu 24.04. The [Windows version](https://github.com/Engine-NEXUS/NEXUS-Windows) gets new features first.
 
 NEXUS is an omnipresent, voice-first AI software engineer that lives natively on your machine. It isn't just a chatbot or a terminal tool—it is a deeply integrated, always-listening Jarvis for your workflow. 
 
@@ -13,7 +15,7 @@ NEXUS combines a **native desktop client** (Tauri v2 + Rust) with an invisible, 
 Modern developers juggle dozens of tools. NEXUS aims to unify them through a single voice-driven intelligence. Whether you are mapping out a legacy codebase, reviewing a pull request, querying your database, or just asking it to "Open VS Code", NEXUS executes it instantly without breaking your flow.
 
 ### 🎙️ 1. Omnipresent Voice-First Interaction
-* **Zero-Click Wake Word:** `openWakeWord` (ONNX in Rust) detects *"NEXUS"* locally with <0.5% CPU overhead. Just speak to your computer.
+* **Zero-Click Wake Word:** `openWakeWord` (ONNX in Rust) detects *"NEXUS"* on your machine. Just speak to your computer.
 * **Global Hotkeys:** Press `Ctrl+Shift+Space` anywhere in the OS to instantly summon the floating orb.
 * **Liquid Glass UI:** Built with custom DWM backdrop effects (Windows/macOS), the UI floats above your work, click-through and completely unobtrusive.
 
@@ -23,8 +25,8 @@ Modern developers juggle dozens of tools. NEXUS aims to unify them through a sin
 * **Privacy First:** Your voice never leaves your machine unless converted to a text intent. Meeting Privacy Mode ensures the mic shuts down during Zoom/Teams calls.
 
 ### 💻 3. Deep System & OS Automation
-* **App Automation:** Native Rust integraton to discover and launch apps via the Windows Registry or Linux Desktop files. *"Open Firefox."*
-* **Media & OS Controls:** Tie directly into Windows Media and Linux MPRIS to pause music or adjust volume when you speak.
+* **App Automation:** Native Rust integraton to discover and launch apps from their Linux desktop files. *"Open Firefox."*
+* **Media & OS Controls:** Uses MPRIS to pause music or adjust volume when you speak.
 * **Offline Execution:** Core Tier 3 commands run perfectly even without an internet connection.
 
 ### 🗺️ 4. Autonomous Codebase Architecture Mapper
@@ -55,7 +57,7 @@ Modern developers juggle dozens of tools. NEXUS aims to unify them through a sin
 ## 🚀 Quick Start (Dev)
 
 ### Prerequisites
-* Node.js 20+ and npm
+* Node.js 22+ and npm
 * Rust 1.77+ toolchain
 
 ```bash
@@ -72,17 +74,23 @@ cargo build --release --features custom-protocol
 
 ## 📥 Releases & Installation
 
-### Windows (NSIS Installer)
+### Linux
 
-**[⬇ Download NEXUS_0.1.0_x64-setup.exe (60 MB)](https://github.com/Engine-NEXUS/NEXUS-Agent/releases/download/v0.1.0/NEXUS_0.1.0_x64-setup.exe)**
+Download the `.deb` from [Releases](https://github.com/Engine-NEXUS/linux/releases) (the latest is from September 2026), then:
 
-The installer runs without Admin/UAC, bundles all Python sidecars and local ONNX models, and registers a Windows Scheduled Task for auto-start at login.
-
-### macOS & Linux Build Targets
 ```bash
-nexus build --bundles dmg          # macOS
-nexus build --bundles appimage,deb # Linux
+sudo apt install ./NEXUS_*.deb
 ```
+
+To build the current code instead (the `.deb` is written to `src-tauri/target/release/bundle/deb/`):
+
+```bash
+./scripts/build-prod.sh
+```
+
+### Other platforms
+
+[Windows](https://github.com/Engine-NEXUS/NEXUS-Windows) and [macOS](https://github.com/Engine-NEXUS/macos) have their own repositories.
 
 ### First Launch
 1. **Setup Wizard** — Auto-opens on first launch.

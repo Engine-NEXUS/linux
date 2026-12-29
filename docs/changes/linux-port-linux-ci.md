@@ -12,7 +12,7 @@ The port brought WINDOWS' workflows along with the Windows base, so the linux re
 
 `release.yml` (tags) was already Linux; it moved to Node 22 (`@saystack/core`, the aura, requires ≥ 22) and gained `libdbus-1-dev`.
 
-The Worker deploy (`deploy-worker.yml`) is unchanged: it deploys on a push to `main` that touches `server/worker/**`. This repository has no `CLOUDFLARE_API_TOKEN` secret (its last runs failed on exactly that), so merging deploys nothing today. If the secret is ever added, a merge deploys the J1 gate, which needs the D1 migration first (`linux-port-j1-worker-deny-by-default-device-gate.md`).
+The Worker deploy (`deploy-worker.yml`) was removed on 2026-12-29. NEXUS-Windows deploys the same `nexus-worker` with the same D1 database, so a deploy from here would have replaced the live Worker with older code.
 
 ## Why correct code did not pass, and the fixes
 
